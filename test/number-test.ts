@@ -6,6 +6,10 @@ export function test() {
   const xs = [
     1234567890,
     987654321,
+    // Large integers can lose a base-62 digit during encoding (#27).
+    18015794831656836,
+    -24105668605738976,
+    12922959526213134000,
     1234.4321,
     -5,
     // to test precision bug reported in https://github.com/beenotung/compress-json/issues/3
