@@ -46,6 +46,9 @@ export function s_to_big_int(s: string): bigint {
 }
 
 export function int_to_s(int: number): string {
+  if (int > Number.MAX_SAFE_INTEGER) {
+    return big_int_to_s(BigInt(int))
+  }
   if (int === 0) {
     return i_to_s[0]
   }
@@ -141,7 +144,9 @@ export function s_to_num(s: string): number {
   }
   let [a, b, c] = s.split('.')
   if (!b) {
-    return s_to_int(a)
+    const num = s_to_int(a)
+    // Round only once, after accumulating all the base-62 digits.
+    return num > Number.MAX_SAFE_INTEGER ? Number(s_to_big_int(a)) : num
   }
   a = s_to_int_str(a)
   b = s_to_int_str(b)
